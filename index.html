@@ -95,7 +95,7 @@ days:[
  ["19:00","情人節晚餐：仔虎仙台站前店","2 位，米澤牛燒肉。靠窗座位僅是偏好、尚未確認。宮城縣仙台市青葉區中央 1-6-1 Herb SENDAI 8F。<br><a href='https://booking.ebica.jp/webrsv/search/e021006101/19901?affiid=glb' target='_blank' rel='noopener'>訂位頁面</a>","仔虎 仙台駅前店","ok"],
  ["20:30","回飯店休息","不安排需搭車的夜間景點。","三井ガーデンホテル仙台"]]},
  {date:"2/15 一",title:"藏王或松島（與 Day 3 可互換）",swap:"zao"},
- {date:"2/16 二",title:"藏王或松島（與 Day 2 可互換）",swap:"matsu",extra:{time:"晚餐",name:"善治郎牛舌",note:"尚未訂位，確認分店與營業時間。牛舌通店不接受預約，需預留排隊時間。主打炭烤牛舌定食。",q:"善治郎 仙台駅 牛たん通り",st:"wait"}}},
+ {date:"2/16 二",title:"藏王或松島（與 Day 2 可互換）",swap:"matsu",extra:{time:"晚餐",name:"善治郎牛舌",note:"尚未訂位，確認分店與營業時間。牛舌通店不接受預約，需預留排隊時間。主打炭烤牛舌定食。",q:"善治郎 仙台駅 牛たん通り",st:"wait"}},
  {date:"2/17 三",title:"牛舌午餐・銀山溫泉夜景",tip:"本日是全程最需要核對交通的一天。標示「待核對」的班次都是候選時間，請依 2/17 正式時刻表確認，且避免只有 5–10 分鐘的轉乘。回程不可假設一定有加班車。",stops:[
  ["07:30","市區自由活動與早餐","不排遠景點，保留午餐與交通時間。","仙台駅"],
  ["11:30","牛舌午餐：牛たん料理 閣 三越前店","2 位。牛舌たたき可能為晚餐限定，先確認。控制在 45–60 分鐘。<br><a href='https://www.tablecheck.com/ja/shops/mitsukushimae/reserve' target='_blank' rel='noopener'>訂位</a>　<a href='https://gyutankaku.mom/shop' target='_blank' rel='noopener'>店鋪資訊</a>","牛たん料理 閣 三越前店","ok"],
@@ -164,7 +164,7 @@ function day(i){
   const key=planSel[i]||d.swap,p=DATA.plans[key];
   sw=`<div class="sw">${Object.keys(DATA.plans).map(k=>`<button data-k="${k}" class="${k===key?"on":""}">${DATA.plans[k].name}</button>`).join("")}</div>`;
   stops=p.stops.slice();tip=p.tip;
-  if(d.extra&&key!=="zao"||d.extra&&key==="zao")stops=stops.concat([[d.extra.time,d.extra.name,d.extra.note,d.extra.q,d.extra.st]]);
+  if(d.extra)stops.push([d.extra.time,d.extra.name,d.extra.note,d.extra.q,d.extra.st]);
  }
  v.innerHTML=`<h2>Day ${i+1}｜${esc(d.date)}</h2><div class="theme">${esc(d.title)}</div>${sw}
  ${tip?`<div class="tip">${esc(tip)}</div>`:""}<div class="tl">${stops.map(stopHtml).join("")}</div>`;
