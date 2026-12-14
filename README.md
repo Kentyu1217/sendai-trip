@@ -1,1 +1,1 @@
-# trip-guide
+# sendai-trip
