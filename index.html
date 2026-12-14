@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>仙台・山形冬季之旅</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--text:#1c2330;--muted:#687288;--ac:#2f6fb5;--line:#d8dde6;--ok:#1f8a4c;--warn:#c27a00;--bad:#c0392b}
+@media(prefers-color-scheme:dark){:root{--bg:#10141b;--card:#1a2030;--text:#eceff6;--muted:#9aa3b8;--ac:#6aa6ec;--line:#2c3448;--ok:#4cc77f;--warn:#f0b64a;--bad:#ff7b6b}}
+*{box-sizing:border-box;margin:0}
+body{font-family:-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--ac);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 16px 14px}
+header h1{font-size:20px}header p{font-size:12px;opacity:.9;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:999px;font-size:13px;line-height:1.2}
+nav button small{display:block;font-size:10px;color:var(--muted)}
+nav button.on{background:var(--ac);border-color:var(--ac);color:#fff}nav button.on small{color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px 12px 40px}
+h2{font-size:17px;margin-bottom:4px}.theme{font-size:13px;color:var(--muted);margin-bottom:12px}
+.sw{display:flex;gap:8px;margin-bottom:12px}
+.sw button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:14px}
+.sw button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tip{font-size:12px;color:var(--muted);background:var(--card);border-left:3px solid var(--warn);padding:8px 10px;border-radius:8px;margin-bottom:12px;line-height:1.5}
+.tl{position:relative;padding-left:24px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.st{position:relative;background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.st::before{content:"";position:absolute;left:-23px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--ac);border:2px solid var(--bg)}
+.tm{font-size:12px;font-weight:700;color:var(--ac)}
+.nm{font-size:15px;font-weight:600;margin:2px 0}
+.nt{font-size:12.5px;color:var(--muted);line-height:1.55}
+.mp{display:inline-block;margin-top:8px;padding:6px 11px;border-radius:8px;background:var(--ac);color:#fff;text-decoration:none;font-size:12px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;margin-left:6px;border:1px solid;vertical-align:middle}
+.t-ok{color:var(--ok)}.t-wait{color:var(--bad)}.t-chk{color:var(--warn)}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px;font-size:13.5px;line-height:1.7}
+.card h3{font-size:14px;margin-bottom:4px;color:var(--ac)}
+.card a{color:var(--ac)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .25s}
+.pct{font-size:12px;color:var(--muted);margin-bottom:12px}
+label{display:flex;gap:11px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+label:first-of-type{border-top:0}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--ac);flex:0 0 auto}
+input:checked+span{text-decoration:line-through;color:var(--muted)}
+.rs{width:100%;padding:10px;border:1px solid var(--line);background:none;color:var(--muted);border-radius:10px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1 id="ti"></h1><p id="su"></p></header>
+<nav id="nav"></nav>
+<main id="v"></main>
+<script>
+/* ===== 資料區：只需修改這裡 =====
+   stop = [時間, 名稱, 備註, Google Maps 搜尋字, 狀態]
+   狀態: ok=已預約 / wait=待預約 / chk=待核對 / 省略=無標籤 */
+const DATA={
+title:"2027 仙台・山形冬季之旅",
+sub:"2/14（日）– 2/18（四）｜5 天 4 夜｜2 人｜全程大眾運輸",
+overview:[
+ ["✈️ 航班",`去程 長榮 BR118｜2/14 10:15 桃園 T2 → 14:25 仙台<br>回程 長榮 BR117｜2/18 16:15 仙台 → 19:30 桃園 T2<br>出發前再確認航班、行李額度與報到時間。`],
+ ["🏨 住宿（連住 4 晚）",`三井花園飯店仙台<br>仙台市青葉區本町 2-4-6<br>Check-in 15:00／Check-out 11:00<br>地下鐵南北線「廣瀨通」西 1 出口步行約 1 分鐘，離 JR 仙台站西口步行約 12 分鐘。<br>18 樓有大浴場與露天浴池。<br><a href="https://www.gardenhotels.co.jp/sendai/" target="_blank" rel="noopener">官方網站</a>　<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('三井ガーデンホテル仙台')}" target="_blank" rel="noopener">📍 地圖</a>`],
+ ["🍽️ 餐廳預約",`<span class="t-ok">已預約</span> 2/14 19:00 仔虎仙台站前店（2 位，米澤牛燒肉）<br><span class="t-ok">已預約</span> 2/17 11:30 牛たん料理 閣 三越前店（2 位）<br><span class="t-wait">未訂位</span> 2/16 晚 善治郎牛舌（牛舌通店不接受訂位，需排隊）<br>請保存確認信與訂位編號。`],
+ ["🚌 交通預約進度",`<span class="t-wait">待預約</span> 2/15、2/16 藏王直達巴士來回（兩天都先保留，先確認取消期限與取消費）<br><span class="t-chk">待核對</span> 2/17 山形新幹線指定席、花笠巴士冬季時刻表、山形返仙台末班<br>不需預約：仙台機場 Access 線、JR 仙石線、JR 仙山線、松島遊船、藏王纜車（現場購票）`],
+ ["📌 核心原則",`以藏王樹冰天氣為優先，2/15 與 2/16 可互換；2/17 保留銀山溫泉夜景。未確認的班次不當成已訂票。`]
+],
+plans:{
+ zao:{name:"❄️ 藏王樹冰",tip:"出發前 3–5 天比較 2/15、2/16 的藏王山頂天氣（能見度、風速、降雪、纜車停駛風險），不要只看仙台市區天氣。",stops:[
+ ["07:30","仙台站東口 76 號站牌","提早抵達候車。","仙台站東口 巴士"],
+ ["08:00","搭冬季直達巴士前往藏王溫泉","約 09:25 抵達。單程約 ¥2,800，須事先預約。","仙台站東口 巴士","wait"],
+ ["09:25","步行至藏王纜車山麓站","約 10 分鐘。","藏王ロープウェイ 山麓駅"],
+ ["10:00","藏王樹冰觀賞與拍照","纜車來回約 ¥4,400（現場購票，出發前確認票價）。風大或能見度差時可能停駛，依現場公告調整。不安排滑雪。","藏王ロープウェイ 山麓駅"],
+ ["12:00","藏王溫泉區午餐","快速用餐，避免影響回程巴士。","藏王温泉 レストラン"],
+ ["13:00","溫泉街散步、足湯、咖啡","彈性活動，拍照與排隊太久就先縮短。","藏王温泉 足湯"],
+ ["14:45","回藏王溫泉巴士總站","","藏王温泉バスターミナル"],
+ ["15:30","搭巴士返回仙台","約 16:55 抵達仙台站東口。須事先預約。","藏王温泉バスターミナル","wait"],
+ ["17:00","回飯店休息、市區晚餐","","三井ガーデンホテル仙台"]]},
+ matsu:{name:"⛴️ 松島＋購物",tip:"要在「松島海岸站」下車，不是較遠的 JR 松島站。2/16 為星期二，部分牡蠣小屋可能公休，可改選一般海鮮餐廳。",stops:[
+ ["08:30","JR 仙石線：仙台站 → 松島海岸站","約 40 分鐘，單程約 ¥440，不需預約。","松島海岸駅"],
+ ["09:20","松島灣遊船","約 50 分鐘，可現場購票。是否出航依海象決定。","松島島巡り観光船 乗り場"],
+ ["10:15","五大堂","拍照、海岸散步。","五大堂 松島"],
+ ["10:45","瑞巖寺","冬季開放時間較短，確認最後入場時間。","瑞巌寺"],
+ ["11:30","圓通院","視當日開放狀況決定是否入內。","円通院 松島"],
+ ["12:00","松島午餐","海鮮、牡蠣料理，不固定特定店家。","松島海岸 海鮮"],
+ ["13:00","伴手禮與海岸散步","","松島海岸 お土産"],
+ ["14:00","JR 仙石線返回仙台","約 40 分鐘。","仙台駅"],
+ ["14:45","仙台市區購物","S-PAL、PARCO、Clis Road、名掛丁、一番町，採買服飾、藥妝與伴手禮。","S-PAL仙台"],
+ ["18:00","晚餐後返回飯店","","三井ガーデンホテル仙台"]]}
+},
+days:[
+ {date:"2/14 日",title:"抵達仙台・情人節晚餐",stops:[
+ ["14:25","抵達仙台機場","入境與領行李，BR118。","仙台空港"],
+ ["15:30","仙台機場 Access 線 → JR 仙台站","車程約 25 分鐘，預留候車與步行時間。","仙台駅"],
+ ["16:30","飯店辦理入住、放行李","Check-in 15:00 起。","三井ガーデンホテル仙台"],
+ ["17:15","AER 展望台（31F）","免費，停留約 15–20 分鐘。出發前確認營業時間；若延誤則優先保留晚餐。","AER 仙台 展望テラス"],
+ ["18:00","仙台站周邊逛街","S-PAL、PARCO，時間不宜太長。","S-PAL仙台"],
+ ["19:00","情人節晚餐：仔虎仙台站前店","2 位，米澤牛燒肉。靠窗座位僅是偏好、尚未確認。宮城縣仙台市青葉區中央 1-6-1 Herb SENDAI 8F。<br><a href='https://booking.ebica.jp/webrsv/search/e021006101/19901?affiid=glb' target='_blank' rel='noopener'>訂位頁面</a>","仔虎 仙台駅前店","ok"],
+ ["20:30","回飯店休息","不安排需搭車的夜間景點。","三井ガーデンホテル仙台"]]},
+ {date:"2/15 一",title:"藏王或松島（與 Day 3 可互換）",swap:"zao"},
+ {date:"2/16 二",title:"藏王或松島（與 Day 2 可互換）",swap:"matsu",extra:{time:"晚餐",name:"善治郎牛舌",note:"尚未訂位，確認分店與營業時間。牛舌通店不接受預約，需預留排隊時間。主打炭烤牛舌定食。",q:"善治郎 仙台駅 牛たん通り",st:"wait"}}},
+ {date:"2/17 三",title:"牛舌午餐・銀山溫泉夜景",tip:"本日是全程最需要核對交通的一天。標示「待核對」的班次都是候選時間，請依 2/17 正式時刻表確認，且避免只有 5–10 分鐘的轉乘。回程不可假設一定有加班車。",stops:[
+ ["07:30","市區自由活動與早餐","不排遠景點，保留午餐與交通時間。","仙台駅"],
+ ["11:30","牛舌午餐：牛たん料理 閣 三越前店","2 位。牛舌たたき可能為晚餐限定，先確認。控制在 45–60 分鐘。<br><a href='https://www.tablecheck.com/ja/shops/mitsukushimae/reserve' target='_blank' rel='noopener'>訂位</a>　<a href='https://gyutankaku.mom/shop' target='_blank' rel='noopener'>店鋪資訊</a>","牛たん料理 閣 三越前店","ok"],
+ ["12:51","JR 仙山線：仙台 → 山形","約 1 小時 20 分，普通列車免指定席。","山形駅","chk"],
+ ["14:44","山形新幹線 Tsubasa：山形 → 大石田","28–39 分鐘，全車指定席須訂票。替代：奧羽本線普通列車約 47–77 分鐘，免預約。","大石田駅","chk"],
+ ["15:55","花笠巴士：大石田 → 銀山溫泉","約 36 分鐘，¥1,000，現金，不能用 IC 卡，免預約。冬季擁擠，提早排隊。","大石田駅 バス乗り場","chk"],
+ ["16:31","銀山溫泉觀光與夜景","木造旅館、雪景、瓦斯燈點燈。店家較早打烊，不排購物與用餐；先備好飲水與簡單食物。","銀山温泉","chk"],
+ ["18:10","花笠巴士：銀山溫泉 → 大石田","18:10（冬季加班候選）或 18:21（末班候選），務必確認。提早 30–40 分鐘排隊。","銀山温泉 バス停","chk"],
+ ["19:36","JR 奧羽本線：大石田 → 山形","約 50 分鐘，普通列車免指定席。","山形駅","chk"],
+ ["20:58","山形 → 仙台（高速巴士或 JR 仙山線）","約 20:58 的巴士尚未確認，勿視為定案。冬季可能延誤，須確認末班。這是全程最需核對的一段。","山形駅 高速バス","chk"],
+ ["22:00","返抵仙台","晚餐備案：站前營業較晚的拉麵店（須確認營業時間），不排需預約的餐廳。","仙台駅"]]},
+ {date:"2/18 四",title:"朝市・最後採買・返台",stops:[
+ ["09:00","仙台朝市","早餐、逛市場、買伴手禮，注意各店營業時間。","仙台朝市"],
+ ["10:30","回飯店退房","11:00 前退房，可詢問寄放行李。","三井ガーデンホテル仙台"],
+ ["11:00","仙台站周邊最後採買","S-PAL、站內伴手禮區。","S-PAL仙台"],
+ ["12:30","午餐","不要吃太久，預留去機場時間。","仙台駅"],
+ ["13:30","仙台機場 Access 線前往機場","約 25 分鐘，另預留候車與步行。依航空公司規定提早抵達。","仙台空港"],
+ ["16:15","BR117 起飛，19:30 抵達桃園 T2","","仙台空港"]]}
+],
+list:[
+ {g:"交通與預約",i:["確認仔虎 2/14 訂位信與編號","確認閣 2/17 訂位信與編號","詢問仔虎能否安排靠窗雙人座","預約 2/15 藏王巴士來回","預約 2/16 藏王巴士來回","確認藏王巴士取消期限與取消費","確認善治郎 2/16 分店與營業時間","核對 2/17 山形→大石田班次（新幹線需訂指定席）","核對花笠巴士冬季時刻表與回程末班","核對大石田→山形的 JR 班次","核對山形→仙台高速巴士或 JR 末班","確認 BR117 報到時間"]},
+ {g:"天氣與營運確認",i:["出發前 3–5 天比較 2/15、2/16 藏王山頂天氣","決定哪天去藏王、哪天去松島","確認藏王纜車營運與當季票價","確認瑞巖寺、圓通院冬季開放時間","確認松島遊船是否出航","確認銀山溫泉夜景與交通管制資訊"]},
+ {g:"證件與電子用品",i:["護照（確認效期）","電子機票與訂位紀錄","飯店訂房確認","日本 SIM／eSIM","手機、充電線、充電器","行動電源","轉接插頭（日本 A 型）","耳機","下載 Google Maps 離線地圖","購買旅平險"]},
+ {g:"冬季保暖",i:["厚羽絨或防風防水外套","發熱衣與保暖中層","保暖長褲／防水雪褲","手套、毛帽、圍巾","厚襪","防水防滑雪地鞋","防滑鞋套或冰爪","暖暖包","護唇膏、乳液","雨具"]},
+ {g:"拍照",i:["相機、鏡頭、記憶卡","備用電池（放外套內側保暖）","鏡頭布與防水相機袋","進室內先放入相機袋再取出，避免結露"]},
+ {g:"日用與現金",i:["個人藥品","口罩","眼鏡／隱形眼鏡用品","面紙、濕紙巾","水壺","折疊購物袋","塑膠袋（裝濕鞋衣）","日幣現金（花笠巴士每趟 ¥1,000，不可用 IC 卡）","交通 IC 卡（Suica／PASMO）","信用卡海外刷卡功能"]}
+]};
+/* ===== 資料區結束 ===== */
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mu=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const TAG={ok:["已預約","t-ok"],wait:["待預約","t-wait"],chk:["待核對","t-chk"]};
+let checks={};
+try{checks=JSON.parse(localStorage.getItem("sendai-checks")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("sendai-checks",JSON.stringify(checks))}catch(e){}};
+let planSel={1:"zao",2:"matsu"};
+
+$("#ti").textContent=DATA.title;$("#su").textContent=DATA.sub;document.title=DATA.title;
+
+const tabs=[{id:"ov",l:"總覽",s:"✈️"}].concat(DATA.days.map((d,i)=>({id:"d"+i,l:"Day "+(i+1),s:d.date})),[{id:"ls",l:"清單",s:"✅"}]);
+const nav=$("#nav"),v=$("#v");
+nav.innerHTML=tabs.map(t=>`<button data-id="${t.id}">${esc(t.l)}<small>${esc(t.s)}</small></button>`).join("");
+nav.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.id)});
+
+function show(id){
+ nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+ const on=nav.querySelector(".on");if(on)on.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+ try{sessionStorage.setItem("sendai-tab",id)}catch(e){}
+ if(id==="ov")ov();else if(id==="ls")ls();else day(+id.slice(1));
+ window.scrollTo({top:0});
+}
+function ov(){
+ v.innerHTML=DATA.overview.map(o=>`<div class="card"><h3>${o[0]}</h3>${o[1]}</div>`).join("");
+}
+function stopHtml(s){
+ const t=TAG[s[4]];
+ return `<div class="st"><div class="tm">${esc(s[0])}</div>
+ <div class="nm">${esc(s[1])}${t?`<span class="tag ${t[1]}">${t[0]}</span>`:""}</div>
+ ${s[2]?`<div class="nt">${s[2]}</div>`:""}
+ ${s[3]?`<a class="mp" href="${mu(s[3])}" target="_blank" rel="noopener">📍 Google Maps</a>`:""}</div>`;
+}
+function day(i){
+ const d=DATA.days[i];let stops=d.stops,tip=d.tip,sw="";
+ if(d.swap){
+  const key=planSel[i]||d.swap,p=DATA.plans[key];
+  sw=`<div class="sw">${Object.keys(DATA.plans).map(k=>`<button data-k="${k}" class="${k===key?"on":""}">${DATA.plans[k].name}</button>`).join("")}</div>`;
+  stops=p.stops.slice();tip=p.tip;
+  if(d.extra&&key!=="zao"||d.extra&&key==="zao")stops=stops.concat([[d.extra.time,d.extra.name,d.extra.note,d.extra.q,d.extra.st]]);
+ }
+ v.innerHTML=`<h2>Day ${i+1}｜${esc(d.date)}</h2><div class="theme">${esc(d.title)}</div>${sw}
+ ${tip?`<div class="tip">${esc(tip)}</div>`:""}<div class="tl">${stops.map(stopHtml).join("")}</div>`;
+ v.querySelectorAll(".sw button").forEach(b=>b.onclick=()=>{planSel[i]=b.dataset.k;day(i)});
+}
+function ls(){
+ v.innerHTML=`<div class="bar"><i id="f"></i></div><div class="pct" id="p"></div>`+
+ DATA.list.map((g,gi)=>`<div class="card"><h3>${esc(g.g)}</h3>`+g.i.map((t,ii)=>{
+  const k=gi+"-"+ii;return `<label><input type="checkbox" data-k="${k}" ${checks[k]?"checked":""}><span>${esc(t)}</span></label>`}).join("")+`</div>`).join("")+
+ `<button class="rs" id="rs">重設全部勾選</button>`;
+ pr();
+ v.querySelectorAll("input").forEach(c=>c.addEventListener("change",()=>{checks[c.dataset.k]=c.checked;save();pr()}));
+ $("#rs").onclick=()=>{checks={};save();ls()};
+}
+function pr(){
+ const a=[...v.querySelectorAll("input")],n=a.filter(c=>c.checked).length,p=a.length?Math.round(n/a.length*100):0;
+ $("#f").style.width=p+"%";$("#p").textContent=`已完成 ${n} / ${a.length}（${p}%）`;
+}
+let start="ov";try{start=sessionStorage.getItem("sendai-tab")||"ov"}catch(e){}
+show(tabs.some(t=>t.id===start)?start:"ov");
+</script>
+</body>
+</html>
